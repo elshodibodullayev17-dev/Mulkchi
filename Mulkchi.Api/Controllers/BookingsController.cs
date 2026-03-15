@@ -3,10 +3,12 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Mulkchi.Api.Models.Foundations.Bookings;
 using Mulkchi.Api.Models.Foundations.Common;
 using Mulkchi.Api.Services.Foundations.Bookings;
+using static Microsoft.AspNetCore.Http.StatusCodes;
 
 namespace Mulkchi.Api.Controllers
 {
@@ -43,6 +45,9 @@ namespace Mulkchi.Api.Controllers
         }
 
         [HttpGet("{id}")]
+        [Authorize]
+        [ProducesResponseType(typeof(Booking), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async ValueTask<ActionResult<Booking>> GetBookingByIdAsync(Guid id)
         {
             Booking booking = await this.bookingService.RetrieveBookingByIdAsync(id);
@@ -50,20 +55,32 @@ namespace Mulkchi.Api.Controllers
         }
 
         [HttpPost]
+        [Authorize]
+        [ProducesResponseType(typeof(Booking), StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async ValueTask<ActionResult<Booking>> PostBookingAsync(Booking booking)
         {
             Booking createdBooking = await this.bookingService.AddBookingAsync(booking);
             return CreatedAtAction(nameof(GetBookingByIdAsync), new { id = createdBooking.Id }, createdBooking);
         }
 
-        [HttpPut]
-        public async ValueTask<ActionResult<Booking>> PutBookingAsync(Booking booking)
+        [HttpPut("{id}")]
+        [Authorize]
+        [ProducesResponseType(typeof(Booking), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async ValueTask<ActionResult<Booking>> PutBookingAsync(Guid id, Booking booking)
         {
+            if (id != booking.Id)
+                return BadRequest("ID mismatch");
+
             Booking updatedBooking = await this.bookingService.ModifyBookingAsync(booking);
             return Ok(updatedBooking);
         }
 
         [HttpDelete("{id}")]
+        [Authorize]
+        [ProducesResponseType(typeof(Booking), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async ValueTask<ActionResult<Booking>> DeleteBookingAsync(Guid id)
         {
             Booking deletedBooking = await this.bookingService.RemoveBookingAsync(id);
