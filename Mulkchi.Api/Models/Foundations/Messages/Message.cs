@@ -1,5 +1,7 @@
 #nullable disable
 
+using Mulkchi.Api.Models.Foundations.Users;
+
 namespace Mulkchi.Api.Models.Foundations.Messages;
 
 public class Message
@@ -16,4 +18,7 @@ public class Message
     public DateTimeOffset CreatedDate { get; set; }
     public DateTimeOffset UpdatedDate { get; set; }
     public DateTimeOffset? DeletedDate { get; set; }
+    
+    public virtual User Sender { get; set; }
+    public virtual User Receiver { get; set; }
 }

@@ -1,5 +1,7 @@
 #nullable disable
 
+using Mulkchi.Api.Models.Foundations.Users;
+
 namespace Mulkchi.Api.Models.Foundations.Notifications;
 
 public class Notification
@@ -19,4 +21,6 @@ public class Notification
     public DateTimeOffset CreatedDate { get; set; }
     public DateTimeOffset UpdatedDate { get; set; }
     public DateTimeOffset? DeletedDate { get; set; }
+    
+    public virtual User User { get; set; }
 }

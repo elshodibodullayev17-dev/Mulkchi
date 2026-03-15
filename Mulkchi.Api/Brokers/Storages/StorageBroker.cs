@@ -139,18 +139,52 @@ public partial class StorageBroker : DbContext, IStorageBroker
             // Add performance indexes
             entity.HasIndex(p => p.SenderId);
             entity.HasIndex(p => p.ReceiverId);
+            
+            // Configure relationships
+            entity.HasOne(m => m.Sender)
+                .WithMany(u => u.SentMessages)
+                .HasForeignKey(m => m.SenderId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(m => m.Receiver)
+                .WithMany(u => u.ReceivedMessages)
+                .HasForeignKey(m => m.ReceiverId)
+                .OnDelete(DeleteBehavior.Restrict);
         });
 
         modelBuilder.Entity<Favorite>(entity =>
         {
             // Add performance indexes
             entity.HasIndex(p => new { p.UserId, p.PropertyId }).IsUnique();
+            
+            // Configure relationships
+            entity.HasOne(f => f.User)
+                .WithMany(u => u.Favorites)
+                .HasForeignKey(f => f.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(f => f.Property)
+                .WithMany(p => p.Favorites)
+                .HasForeignKey(f => f.PropertyId)
+                .OnDelete(DeleteBehavior.Restrict);
         });
 
         modelBuilder.Entity<AiRecommendation>().HasQueryFilter(e => e.DeletedDate == null);
         modelBuilder.Entity<Announcement>().HasQueryFilter(e => e.DeletedDate == null);
         modelBuilder.Entity<Discount>().HasQueryFilter(e => e.DeletedDate == null);
         modelBuilder.Entity<DiscountUsage>().HasQueryFilter(e => e.DeletedDate == null);
+        modelBuilder.Entity<Notification>(entity =>
+        {
+            // Add performance indexes
+            entity.HasIndex(n => n.UserId);
+            
+            // Configure relationships
+            entity.HasOne(n => n.User)
+                .WithMany(u => u.Notifications)
+                .HasForeignKey(n => n.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
         modelBuilder.Entity<Favorite>().HasQueryFilter(e => e.DeletedDate == null);
         modelBuilder.Entity<HomeRequest>().HasQueryFilter(e => e.DeletedDate == null);
         modelBuilder.Entity<Message>().HasQueryFilter(e => e.DeletedDate == null);

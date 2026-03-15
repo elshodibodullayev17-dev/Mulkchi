@@ -1,5 +1,8 @@
 #nullable disable
 
+using System.Collections.Generic;
+using Mulkchi.Api.Models.Foundations.Favorites;
+
 namespace Mulkchi.Api.Models.Foundations.Properties;
 
 public class Property
@@ -70,4 +73,6 @@ public class Property
     public DateTimeOffset CreatedDate { get; set; }
     public DateTimeOffset UpdatedDate { get; set; }
     public DateTimeOffset? DeletedDate { get; set; }
+    
+    public virtual ICollection<Favorite> Favorites { get; set; }
 }

@@ -1,6 +1,10 @@
 #nullable disable
 
+using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Mulkchi.Api.Models.Foundations.Favorites;
+using Mulkchi.Api.Models.Foundations.Messages;
+using Mulkchi.Api.Models.Foundations.Notifications;
 
 namespace Mulkchi.Api.Models.Foundations.Users;
 
@@ -31,4 +35,9 @@ public class User
     public DateTimeOffset CreatedDate { get; set; }
     public DateTimeOffset UpdatedDate { get; set; }
     public DateTimeOffset? DeletedDate { get; set; }
+    
+    public virtual ICollection<Favorite> Favorites { get; set; }
+    public virtual ICollection<Message> SentMessages { get; set; }
+    public virtual ICollection<Message> ReceivedMessages { get; set; }
+    public virtual ICollection<Notification> Notifications { get; set; }
 }

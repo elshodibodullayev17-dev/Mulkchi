@@ -350,6 +350,8 @@ namespace Mulkchi.Api.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("PropertyId");
+
                     b.HasIndex("UserId", "PropertyId")
                         .IsUnique();
 
@@ -513,6 +515,8 @@ namespace Mulkchi.Api.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Notifications");
                 });
@@ -1122,6 +1126,71 @@ namespace Mulkchi.Api.Migrations
                     b.Navigation("Guest");
 
                     b.Navigation("Property");
+                });
+
+            modelBuilder.Entity("Mulkchi.Api.Models.Foundations.Favorites.Favorite", b =>
+                {
+                    b.HasOne("Mulkchi.Api.Models.Foundations.Properties.Property", "Property")
+                        .WithMany("Favorites")
+                        .HasForeignKey("PropertyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Mulkchi.Api.Models.Foundations.Users.User", "User")
+                        .WithMany("Favorites")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Property");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Mulkchi.Api.Models.Foundations.Messages.Message", b =>
+                {
+                    b.HasOne("Mulkchi.Api.Models.Foundations.Users.User", "Receiver")
+                        .WithMany("ReceivedMessages")
+                        .HasForeignKey("ReceiverId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Mulkchi.Api.Models.Foundations.Users.User", "Sender")
+                        .WithMany("SentMessages")
+                        .HasForeignKey("SenderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Receiver");
+
+                    b.Navigation("Sender");
+                });
+
+            modelBuilder.Entity("Mulkchi.Api.Models.Foundations.Notifications.Notification", b =>
+                {
+                    b.HasOne("Mulkchi.Api.Models.Foundations.Users.User", "User")
+                        .WithMany("Notifications")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Mulkchi.Api.Models.Foundations.Properties.Property", b =>
+                {
+                    b.Navigation("Favorites");
+                });
+
+            modelBuilder.Entity("Mulkchi.Api.Models.Foundations.Users.User", b =>
+                {
+                    b.Navigation("Favorites");
+
+                    b.Navigation("Notifications");
+
+                    b.Navigation("ReceivedMessages");
+
+                    b.Navigation("SentMessages");
                 });
 #pragma warning restore 612, 618
         }
